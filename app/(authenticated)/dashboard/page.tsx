@@ -3,6 +3,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { CheckCircle2, Circle, Flame } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 // ------------ Types ------------
 type TodayHabit = {
@@ -97,7 +98,18 @@ export default function DashboardPage() {
     }
   };
 
-  if (loading) return <p className="text-gray-400">Loading dashboard...</p>;
+  if (loading) return (
+    <div className="flex items-center justify-center py-12">
+    <div className="text-center">
+      <div className="relative h-8 w-8 mx-auto mb-4">
+        <div className="absolute inset-0 rounded-full border-2 border-emerald-500/20"></div>
+          <div className="h-full w-full animate-spin rounded-full border-2 border-emerald-500 border-t-transparent"></div>
+        </div>
+        <p className="text-emerald-400">Loading...</p>
+      </div>
+    </div>
+  )
+
 
   return (
     <div className="space-y-10">

@@ -3,15 +3,16 @@
 import axios from "axios";
 import { Pencil, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import Link from "next/link"
 
-type HabitEntry = {
+export type HabitEntry = {
   id: number;
   habitId: number;
   date: string;
   completedAt: boolean;
 };
 
-type Habit = {
+export type Habit = {
   id: number;
   userId: string;
   name: string;
@@ -61,7 +62,18 @@ export default function HabitsPage() {
     }
   };
 
-  if(loading) return <p className="text-green-300">Loading...</p>
+  if (loading) return (
+    <div className="flex items-center justify-center py-12">
+    <div className="text-center">
+      <div className="relative h-8 w-8 mx-auto mb-4">
+        <div className="absolute inset-0 rounded-full border-2 border-emerald-500/20"></div>
+          <div className="h-full w-full animate-spin rounded-full border-2 border-emerald-500 border-t-transparent"></div>
+        </div>
+        <p className="text-emerald-400">Loading...</p>
+      </div>
+    </div>
+  )
+
   if(error) return error
 
   return (
@@ -69,7 +81,7 @@ export default function HabitsPage() {
 
       {/* Modal */}
       {open && (
-        <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black min-h-screen bg-opacity-60 flex items-center justify-center z-50">
           <div className="bg-gray-900 p-6 rounded-lg border border-gray-700 w-96 space-y-4">
 
             <h2 className="text-xl font-semibold">Add New Habit</h2>
@@ -118,7 +130,7 @@ export default function HabitsPage() {
 
       {/* Add Habit Button */}
       <button
-        className="bg-green-500 text-black px-4 py-2 rounded font-medium"
+        className="cursor-pointer bg-green-500 text-black px-4 py-2 rounded font-medium"
         onClick={() => setOpen(true)}
       >
         + Add New Habit
@@ -139,7 +151,9 @@ export default function HabitsPage() {
             </div>
 
             <div className="flex gap-3">
-              <Pencil size={20} className="text-gray-400 cursor-pointer" />
+              <Link href={`/habits/${habit.id}`}>
+                <Pencil size={20} className="text-gray-400 cursor-pointer" />
+              </Link>
               <Trash2 size={20} className="text-red-500 cursor-pointer" />
             </div>
           </div>
